@@ -2796,6 +2796,14 @@ match_previous_words(int pattern_id,
 		COMPLETE_WITH_ATTR(prev4_wd);
 	else if (Matches("ALTER", "TABLE", MatchAny, "ADD", "CONSTRAINT", MatchAny, "NOT", "NULL"))
 		COMPLETE_WITH_ATTR(prev6_wd);
+	/* ALTER TABLE xxx ADD [CONSTRAINT yyy] NOT NULL <col> */
+	else if (Matches("ALTER", "TABLE", MatchAny, "ADD", "NOT", "NULL", MatchAny) ||
+			 Matches("ALTER", "TABLE", MatchAny, "ADD", "CONSTRAINT", MatchAny, "NOT", "NULL", MatchAny))
+		COMPLETE_WITH("ENFORCED", "NOT ENFORCED", "NOT VALID", "NO INHERIT");
+	/* ALTER TABLE xxx ADD [CONSTRAINT yyy] NOT NULL <col> NOT */
+	else if (Matches("ALTER", "TABLE", MatchAny, "ADD", "NOT", "NULL", MatchAny, "NOT") ||
+			 Matches("ALTER", "TABLE", MatchAny, "ADD", "CONSTRAINT", MatchAny, "NOT", "NULL", MatchAny, "NOT"))
+		COMPLETE_WITH("ENFORCED", "VALID");
 	/* ALTER TABLE xxx ADD [CONSTRAINT yyy] (PRIMARY KEY|UNIQUE) */
 	else if (Matches("ALTER", "TABLE", MatchAny, "ADD", "PRIMARY", "KEY") ||
 			 Matches("ALTER", "TABLE", MatchAny, "ADD", "UNIQUE") ||
